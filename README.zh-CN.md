@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="assets/desktop-screenshot.png" alt="Hermes Agent 桌面端 — 运行中的对话界面" width="100%">
+</p>
+
+<p align="center">
   <img src="assets/banner.png" alt="Hermes Agent" width="100%">
 </p>
 

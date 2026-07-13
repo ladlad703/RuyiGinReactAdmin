@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="assets/desktop-screenshot.png" alt="Hermes Agent Desktop — running chat session" width="100%">
+</p>
+
+<p align="center">
   <img src="assets/banner.png" alt="Hermes Agent" width="100%">
 </p>
 
