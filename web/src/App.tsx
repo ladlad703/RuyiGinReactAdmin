@@ -716,10 +716,10 @@ export default function App() {
           </aside>
 
           <PageHeaderProvider pluginTabs={pluginTabMeta}>
-            <div
+            <main
               className={cn(
-                "relative z-2 flex min-w-0 min-h-0 flex-1 flex-col",
-                "px-3 sm:px-6",
+                "relative z-2 flex min-w-0 min-h-0 flex-1 flex-col overflow-hidden",
+                "w-full max-w-none px-3 sm:px-6",
                 isChatRoute
                   ? "pb-0 pt-1 sm:pt-2 lg:pt-4"
                   : "pt-2 sm:pt-4 lg:pt-6",
@@ -729,7 +729,7 @@ export default function App() {
               <PluginSlot name="pre-main" />
               <div
                 className={cn(
-                  "w-full min-w-0",
+                  "w-full max-w-none min-w-0 flex-1 overflow-y-auto overflow-x-hidden",
                   !isChatRoute &&
                     "pb-[calc(2rem+env(safe-area-inset-bottom,0px))] lg:pb-8",
                   (isDocsRoute || isChatRoute) &&
@@ -779,7 +779,7 @@ export default function App() {
                   ))}
               </div>
               <PluginSlot name="post-main" />
-            </div>
+            </main>
           </PageHeaderProvider>
         </div>
       </div>
