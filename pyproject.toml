@@ -5,6 +5,11 @@
 requires = ["setuptools>=77.0,<83"]
 build-backend = "setuptools.build_meta"
 
+[[tool.uv.index]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
 [project]
 name = "hermes-agent"
 version = "0.18.2"

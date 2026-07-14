@@ -11,6 +11,7 @@
   ],
   "scripts": {
     "postinstall": "echo '✅ Browser tools ready. Run: python run_agent.py --help'",
+    "desktop:package:portable:win": "npm run build --workspace apps/desktop && npm run builder --workspace apps/desktop -- --win portable && node apps/desktop/scripts/test-windows-portable.mjs",
     "install:root": "npm install --workspaces=false",
     "install:web": "npm install --workspace web",
     "install:tui": "npm install --workspace ui-tui",

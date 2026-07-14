@@ -237,7 +237,8 @@
       "legalTrademarks": "Hermes",
       "target": [
         "nsis",
-        "msi"
+        "msi",
+        "portable"
       ],
       "signAndEditExecutable": false
     },
