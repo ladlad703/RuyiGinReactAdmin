@@ -22,17 +22,25 @@ import {
   Activity,
   BarChart3,
   BookOpen,
+  Boxes,
+  Building2,
+  ClipboardList,
   Clock,
   Code,
   Cpu,
   Database,
+  DatabaseZap,
   Download,
   Eye,
+  Factory,
+  FileCog,
   FolderOpen,
   FileText,
   Globe,
   Heart,
   KeyRound,
+  LayoutDashboard,
+  LockKeyhole,
   Menu,
   MessageSquare,
   Package,
@@ -91,6 +99,7 @@ import ChannelsPage from "@/pages/ChannelsPage";
 import WebhooksPage from "@/pages/WebhooksPage";
 import SystemPage from "@/pages/SystemPage";
 import ChatPage from "@/pages/ChatPage";
+import { MANAGEMENT_NAV_ITEMS, ManagementStarterPage } from "@/management";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { useI18n } from "@/i18n";
@@ -150,6 +159,9 @@ const BUILTIN_ROUTES_CORE: Record<string, ComponentType> = {
   "/config": ConfigPage,
   "/env": EnvPage,
   "/docs": DocsPage,
+  ...Object.fromEntries(
+    MANAGEMENT_NAV_ITEMS.map((item) => [item.path, ManagementStarterPage]),
+  ),
 };
 
 // Route placeholder for /chat.  The persistent ChatPage host (rendered
@@ -198,16 +210,29 @@ const BUILTIN_NAV_REST: NavItem[] = [
     label: "Documentation",
     icon: BookOpen,
   },
+  ...MANAGEMENT_NAV_ITEMS.map(({ path, label, icon }) => ({
+    path,
+    label,
+    icon,
+  })),
 ];
 
 const ICON_MAP: Record<string, ComponentType<{ className?: string }>> = {
   Activity,
   BarChart3,
+  Boxes,
+  Building2,
+  ClipboardList,
   Clock,
   Cpu,
+  DatabaseZap,
+  Factory,
+  FileCog,
   FileText,
   FolderOpen,
   KeyRound,
+  LayoutDashboard,
+  LockKeyhole,
   MessageSquare,
   Package,
   Settings,

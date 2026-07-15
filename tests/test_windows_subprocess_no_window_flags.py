@@ -399,3 +399,5 @@ def test_tui_slash_worker_hides_python_window(monkeypatch):
 
     assert captured[0][0][:3] == [server.sys.executable, "-m", "tui_gateway.slash_worker"]
     assert captured[0][1]["creationflags"] == _CREATE_NO_WINDOW
+    assert captured[0][1]["encoding"] == "utf-8"
+    assert captured[0][1]["errors"] == "replace"

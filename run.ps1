@@ -42,6 +42,25 @@ if (-not (Test-Path $envFile)) {
     }
 }
 
+# --- 2.1. 让 workspace\.env 覆盖父进程中的同名变量 ---
+# 桌面应用、测试器或启动终端可能预先设置 OPENAI_API_KEY 等变量。Python
+# dotenv 默认不会覆盖它们，结果会让本地 workspace 配置看似已保存、实际却
+# 仍使用父进程的旧值。便携启动器以 workspace 为事实来源，因此在启动
+# Hermes 前把简单的 KEY=VALUE 条目显式注入当前进程。
+foreach ($line in Get-Content -LiteralPath $envFile -Encoding UTF8) {
+    if ($line -notmatch '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$') { continue }
+    $name = $Matches[1]
+    $value = $Matches[2].Trim()
+    if (
+        $value.Length -ge 2 -and
+        (($value.StartsWith('"') -and $value.EndsWith('"')) -or
+         ($value.StartsWith("'") -and $value.EndsWith("'")))
+    ) {
+        $value = $value.Substring(1, $value.Length - 2)
+    }
+    [Environment]::SetEnvironmentVariable($name, $value, 'Process')
+}
+
 # --- 3. 解析 Python：优先本地 venv，否则用 PATH 上的 python ---
 $py = $null
 foreach ($cand in @(
